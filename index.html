@@ -6,56 +6,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f3ed">
 <title>Bloom | Bible Study Journal</title>
-<link rel="icon" type="image/png" href="bloom-icon.png">
-<link rel="apple-touch-icon" href="bloom-icon.png">
+
+<link rel="icon" type="image/jpeg" href="bloom-icon.jpeg">
+<link rel="apple-touch-icon" href="bloom-icon.jpeg">
 
 <style>
 :root {
   --cream: #f8f3ed;
   --paper: #fffdf9;
-  --pink: #e8b9c8;
-  --pink-dark: #b8758b;
+  --pink: #e9b8c5;
+  --pink-dark: #bd8295;
   --sage: #a8b9a0;
-  --sage-dark: #657c60;
-  --green: #526b50;
-  --text: #514c48;
-  --muted: #92877f;
-  --line: #e9dfd5;
+  --sage-dark: #71876c;
+  --green: #dce8d7;
+  --text: #514b46;
+  --muted: #8c8179;
+  --line: #eee4dc;
+  --purple: #c9b8df;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: var(--cream);
   color: var(--text);
-  font-family: Georgia, serif;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 header {
   text-align: center;
-  padding: 25px 16px 15px;
+  padding: 30px 18px 18px;
 }
 
 .logo {
-  font-size: 38px;
-  color: var(--sage-dark);
-  font-style: italic;
+  font-size: 42px;
+  color: var(--pink-dark);
+  letter-spacing: 2px;
   margin: 0;
 }
 
 .tagline {
   color: var(--muted);
-  font-size: 13px;
-  margin-top: 5px;
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 6px;
 }
 
 nav {
   display: flex;
-  overflow-x: auto;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 12px;
-  background: var(--paper);
+  background: rgba(255,253,249,.8);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   position: sticky;
@@ -66,98 +80,110 @@ nav {
 nav button {
   border: 0;
   background: transparent;
-  color: var(--muted);
-  padding: 10px 13px;
+  color: var(--text);
+  padding: 9px 13px;
   border-radius: 20px;
-  white-space: nowrap;
-  font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-nav button.active {
-  background: #e9d8d9;
-  color: #76515d;
+nav button.active,
+nav button:hover {
+  background: var(--green);
+  color: var(--sage-dark);
 }
 
 main {
-  max-width: 760px;
-  margin: auto;
-  padding: 20px 16px 60px;
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 16px 50px;
 }
 
-.page { display: none; }
-.page.active { display: block; }
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
 
 h1, h2, h3 {
   font-weight: normal;
-  color: var(--green);
 }
 
-h1 { font-size: 30px; }
-h2 { font-size: 23px; }
-h3 { font-size: 19px; }
+h1 {
+  color: var(--pink-dark);
+  font-size: 30px;
+}
 
-p { line-height: 1.6; }
+h2 {
+  color: var(--sage-dark);
+  font-size: 23px;
+}
+
+h3 {
+  color: var(--pink-dark);
+  font-size: 18px;
+}
+
+p {
+  line-height: 1.7;
+}
 
 .card {
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 3px 12px rgba(90,70,50,.035);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: 0 4px 14px rgba(100,80,70,.04);
 }
 
 .welcome {
-  background: #eee4df;
-  padding: 28px 22px;
-  border-radius: 20px;
-  margin-bottom: 18px;
+  text-align: center;
+  padding: 42px 24px;
+  background: linear-gradient(140deg, #fffdf9, #f7e9eb);
 }
 
 .welcome h1 {
-  font-size: 34px;
-  margin: 0 0 8px;
+  font-size: 36px;
+  margin: 5px 0 12px;
+}
+
+.flower {
+  color: var(--pink-dark);
+  font-size: 28px;
 }
 
 .small {
-  font-size: 13px;
   color: var(--muted);
-}
-
-button, .action {
-  cursor: pointer;
+  font-size: 13px;
 }
 
 .primary {
   border: 0;
-  background: var(--sage-dark);
+  border-radius: 25px;
+  padding: 12px 22px;
+  background: var(--sage);
   color: white;
-  border-radius: 22px;
-  padding: 12px 20px;
-  font-family: inherit;
-  font-size: 15px;
+  margin: 8px 4px;
+}
+
+.primary:hover {
+  background: var(--sage-dark);
 }
 
 .secondary {
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--green);
-  border-radius: 22px;
-  padding: 10px 16px;
-  font-family: inherit;
-  font-size: 14px;
-}
-
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 14px;
+  border: 1px solid var(--pink);
+  border-radius: 25px;
+  padding: 11px 20px;
+  color: var(--pink-dark);
+  background: transparent;
+  margin: 8px 4px;
 }
 
 .progress-track {
-  height: 10px;
+  width: 100%;
+  height: 12px;
   background: #eee8e1;
   border-radius: 20px;
   overflow: hidden;
@@ -169,100 +195,110 @@ button, .action {
   width: 0;
   background: var(--sage);
   border-radius: 20px;
-  transition: width .2s;
+  transition: width .3s;
 }
 
 .stat {
   font-size: 28px;
-  color: var(--pink-dark);
+  color: var(--sage-dark);
 }
 
-.reading {
-  background: #f2e8e5;
-  padding: 15px;
-  border-radius: 13px;
-  margin: 12px 0;
+label {
+  display: block;
+  color: var(--sage-dark);
+  margin: 15px 0 6px;
 }
 
-.reading strong {
-  color: var(--green);
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffefa;
+  color: var(--text);
 }
 
 textarea {
-  width: 100%;
-  min-height: 105px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 13px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  background: #fffefa;
-  color: var(--text);
+  min-height: 110px;
   resize: vertical;
-  margin: 8px 0 16px;
 }
 
-input, select {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px;
-  font-family: inherit;
-  font-size: 15px;
-  background: white;
-  color: var(--text);
-}
-
-.day-item {
+.reading-item {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reading-item input {
+  width: auto;
+  margin-top: 4px;
+  accent-color: var(--sage-dark);
+}
+
+.reading-item.done span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.day-card {
+  background: #fffaf8;
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.day-card strong {
+  color: var(--sage-dark);
+}
+
+.colour-row {
+  display: flex;
+  gap: 14px;
   align-items: center;
   padding: 13px 5px;
   border-bottom: 1px solid var(--line);
 }
 
-.day-item input {
-  width: 19px;
-  height: 19px;
-  accent-color: var(--sage-dark);
-}
-
-.day-item label {
-  flex: 1;
-  line-height: 1.5;
-  cursor: pointer;
-}
-
-.day-item.done label {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.colour-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.swatch {
-  width: 43px;
-  height: 43px;
-  border-radius: 12px;
+.colour-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,.05);
 }
 
-.colour-name {
-  font-size: 16px;
-  color: var(--green);
+.colour-row strong {
+  display: block;
   margin-bottom: 4px;
 }
 
 footer {
   text-align: center;
   color: var(--muted);
-  font-size: 12px;
   padding: 20px;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .logo {
+    font-size: 36px;
+  }
+
+  nav {
+    gap: 3px;
+  }
+
+  nav button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 17px;
+  }
 }
 </style>
 </head>
@@ -271,7 +307,7 @@ footer {
 
 <header>
   <p class="logo">Bloom</p>
-  <div class="tagline">Grow in faith, one day at a time.</div>
+  <p class="tagline">Grow in faith, one day at a time.</p>
 </header>
 
 <nav>
@@ -284,184 +320,154 @@ footer {
 
 <main>
 
-<!-- HOME -->
+<!-- HOME PAGE -->
 <section id="home" class="page active">
-  <div class="welcome">
-    <p class="small">YOUR LITTLE PLACE TO GROW</p>
-    <h1>Welcome to Bloom 🌷</h1>
-    <p>Take a moment, open your Bible and spend some time with God.</p>
-    <button class="primary" onclick="goTo('today')">Continue reading</button>
+  <div class="card welcome">
+    <div class="flower">✿</div>
+    <h1>Welcome to Bloom</h1>
+    <p>A little space to grow closer to God, learn His Word and reflect on your journey.</p>
+    <p class="small">Your faith journey starts one day at a time.</p>
+    <button class="primary" onclick="showPage('today')">Continue my journey</button>
   </div>
 
   <div class="card">
-    <p class="small">YOUR BIBLE JOURNEY</p>
-    <div class="stat" id="homeProgress">0 / 730</div>
-    <p class="small">Days completed</p>
+    <h2>Your Bible Journey</h2>
+    <p><span class="stat" id="homeProgress">0</span> / 730 days completed</p>
     <div class="progress-track">
       <div class="progress-fill" id="homeBar"></div>
     </div>
-    <p id="homePercent" class="small">0% completed</p>
+    <p class="small" id="homePercent">0% completed</p>
   </div>
 
   <div class="card">
-    <p class="small">YOUR READING FOR TODAY</p>
-    <h2 id="homeDay">Day 1</h2>
-    <div id="homeReading" class="reading">Loading...</div>
-    <button class="secondary" onclick="goTo('today')">Open today's reading</button>
+    <h2>Your next reading</h2>
+    <p id="homeReading">Day 1 loading...</p>
+    <button class="primary" onclick="showPage('today')">Open today's reading</button>
   </div>
 
   <div class="card">
     <h2>A little reminder</h2>
-    <p>Small moments with God can grow into a beautiful journey of faith.</p>
-    <p class="small">Keep growing, one day at a time. ♡</p>
-  </div>
-
-  <div class="button-row">
-    <button class="secondary" onclick="goTo('plan')">Reading plan</button>
-    <button class="secondary" onclick="goTo('journal')">My journal</button>
-    <button class="secondary" onclick="goTo('colours')">Colour code</button>
+    <p>“Your word is a lamp to my feet and a light to my path.”</p>
+    <p class="small">Psalm 119:105</p>
   </div>
 </section>
 
-<!-- TODAY -->
+<!-- TODAY PAGE -->
 <section id="today" class="page">
-  <h1>Today's Study</h1>
-  <p class="small">Your next reading in the 730-day journey.</p>
+  <h1>Today's Reading</h1>
+  <p class="small">Take your time. Read, reflect and let God's Word speak to you.</p>
 
   <div class="card">
-    <p class="small" id="todayNumber">DAY 1</p>
-    <h2>Your Bible reading</h2>
-    <div class="reading" id="todayReading"></div>
-    <p>Read the chapters in your Amplified Holy Bible.</p>
-    <label>
+    <h2 id="todayTitle">Day 1</h2>
+    <p id="todayReading"></p>
+    <label class="reading-item">
       <input type="checkbox" id="todayCheck" onchange="toggleToday()">
-      Mark today's reading as complete
+      <span>Mark this day's reading as completed</span>
     </label>
-    <div class="button-row">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
       <button class="secondary" onclick="changeDay(-1)">Previous day</button>
-      <button class="secondary" onclick="changeDay(1)">Next day</button>
+      <button class="primary" onclick="changeDay(1)">Next day</button>
     </div>
   </div>
-  <button class="primary" onclick="goTo('journal')">Write in my journal</button>
-</section>
-
-<!-- READING PLAN -->
-<section id="plan" class="page">
-  <h1>My Reading Plan</h1>
-  <p class="small">730 days · The complete 66-book Bible</p>
 
   <div class="card">
-    <div class="stat" id="planProgress">0 / 730</div>
+    <h2>Today's Reflection</h2>
+    <p class="small">You can write your thoughts in your journal below.</p>
+    <button class="primary" onclick="openJournalForDay()">Write in my journal</button>
+  </div>
+</section>
+
+<!-- READING PLAN PAGE -->
+<section id="plan" class="page">
+  <h1>730-Day Bible Reading Plan</h1>
+  <p class="small">A mixed reading plan covering every chapter of all 66 books of the Bible.</p>
+
+  <div class="card">
+    <p><strong id="planProgress">0 of 730 days completed</strong></p>
     <div class="progress-track">
       <div class="progress-fill" id="planBar"></div>
     </div>
-    <p class="small" id="planPercent">0% completed</p>
+
+    <label for="daySearch">Find a day</label>
+    <input id="daySearch" type="number" min="1" max="730" placeholder="Enter a day number">
+    <button class="primary" onclick="goToDay()">Go to day</button>
   </div>
 
-  <div class="card">
-    <label for="daySearch">Find a day</label><br>
-    <input id="daySearch" type="number" min="1" max="730"
-      placeholder="Enter day number">
-    <button class="secondary" onclick="searchDay()">Go</button>
-  </div>
-
-  <div class="card">
-    <h2>All 730 days</h2>
-    <div id="dayList"></div>
-  </div>
+  <div id="readingList"></div>
 </section>
 
-<!-- JOURNAL -->
+<!-- JOURNAL PAGE -->
 <section id="journal" class="page">
   <h1>My Journal</h1>
-  <p class="small">A quiet place for your thoughts, prayers and reflections.</p>
+  <p class="small">A quiet place for your thoughts, prayers and lessons.</p>
 
   <div class="card">
-    <label for="journalDay">Choose a day</label><br>
-    <input id="journalDay" type="number" min="1" max="730" value="1"
-      onchange="loadJournal()">
+    <label for="journalDay">Journal day</label>
+    <select id="journalDay" onchange="loadJournal()"></select>
 
-    <h3>My reflection</h3>
-    <textarea id="reflection"
-      placeholder="What stood out to me today?"></textarea>
+    <label for="reflection">What stood out to me?</label>
+    <textarea id="reflection" placeholder="Write about the verses that stood out to you..."></textarea>
 
-    <h3>What I learned</h3>
-    <textarea id="learning"
-      placeholder="What did I learn from today's reading?"></textarea>
+    <label for="learning">What is God teaching me?</label>
+    <textarea id="learning" placeholder="What did you learn from today's reading?"></textarea>
 
-    <h3>My prayer</h3>
-    <textarea id="prayer"
-      placeholder="Write your prayer here..."></textarea>
+    <label for="prayer">My prayer</label>
+    <textarea id="prayer" placeholder="Write your prayer here..."></textarea>
 
     <button class="primary" onclick="saveJournal()">Save journal entry</button>
     <p class="small" id="saveMessage"></p>
   </div>
 </section>
 
-<!-- COLOUR CODE -->
+<!-- COLOUR CODE PAGE -->
 <section id="colours" class="page">
-  <h1>My Colour Code</h1>
-  <p class="small">A personal guide to highlighting your Bible.</p>
+  <h1>My Bible Colour Code</h1>
+  <p class="small">Use these colours to highlight and understand what you read.</p>
 
   <div class="card">
-    <h2>Neon highlighters</h2>
-
     <div class="colour-row">
-      <div class="swatch" style="background:#fff000"></div>
-      <div><div class="colour-name">Neon Yellow</div>
-      Important verses</div>
+      <div class="colour-swatch" style="background:#fff500"></div>
+      <div><strong>Neon Yellow</strong><span>Important verses</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#ff8c00"></div>
-      <div><div class="colour-name">Neon Orange</div>
-      Warnings and things to avoid</div>
+      <div class="colour-swatch" style="background:#ff8c24"></div>
+      <div><strong>Neon Orange</strong><span>Warnings and things to avoid</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#ff69b4"></div>
-      <div><div class="colour-name">Neon Pink</div>
-      God's love</div>
+      <div class="colour-swatch" style="background:#ff55a5"></div>
+      <div><strong>Neon Pink</strong><span>God's love</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#168bff"></div>
-      <div><div class="colour-name">Neon Blue</div>
-      Promises from God</div>
+      <div class="colour-swatch" style="background:#329dff"></div>
+      <div><strong>Neon Blue</strong><span>Promises from God</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#39d353"></div>
-      <div><div class="colour-name">Neon Green</div>
-      Instructions and guidance</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Pastel highlighters</h2>
-
-    <div class="colour-row">
-      <div class="swatch" style="background:#b9d8b5"></div>
-      <div><div class="colour-name">Pastel Green</div>
-      Growth and faith</div>
+      <div class="colour-swatch" style="background:#50d66b"></div>
+      <div><strong>Neon Green</strong><span>Instructions and guidance</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#f4c6d7"></div>
-      <div><div class="colour-name">Pastel Pink</div>
-      Comfort and encouragement</div>
+      <div class="colour-swatch" style="background:#b9d6a9"></div>
+      <div><strong>Pastel Green</strong><span>Growth and faith</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#bbd5ed"></div>
-      <div><div class="colour-name">Pastel Blue</div>
-      Prayer and peace</div>
+      <div class="colour-swatch" style="background:#f3c5d4"></div>
+      <div><strong>Pastel Pink</strong><span>Comfort and encouragement</span></div>
     </div>
 
     <div class="colour-row">
-      <div class="swatch" style="background:#d5c5eb"></div>
-      <div><div class="colour-name">Pastel Purple</div>
-      Personal reflections — verses that speak directly to my life and what God is teaching me.</div>
+      <div class="colour-swatch" style="background:#b9d8ee"></div>
+      <div><strong>Pastel Blue</strong><span>Prayer and peace</span></div>
+    </div>
+
+    <div class="colour-row">
+      <div class="colour-swatch" style="background:#c9b8df"></div>
+      <div><strong>Pastel Purple</strong><span>Personal reflections — verses that speak directly to my life and what God is teaching me.</span></div>
     </div>
   </div>
 </section>
@@ -469,240 +475,349 @@ footer {
 </main>
 
 <footer>
-  Bloom · Grow in faith, one day at a time ♡
+  Bloom · Grow in faith, one day at a time. ✿
 </footer>
 
 <script>
 // BIBLE BOOKS AND CHAPTER COUNTS
-const books = [
+const oldTestament = [
 ["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],
 ["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],
 ["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],
 ["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],
 ["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],
-["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],
-["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],
-["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],
+["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],
+["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],
+["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],
 ["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],
-["Haggai",2],["Zechariah",14],["Malachi",4],
-["Matthew",28],["Mark",16],["Luke",24],["John",21],
-["Acts",28],["Romans",16],["1 Corinthians",16],
-["2 Corinthians",13],["Galatians",6],["Ephesians",6],
-["Philippians",4],["Colossians",4],["1 Thessalonians",5],
-["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],
-["Titus",3],["Philemon",1],["Hebrews",13],["James",5],
-["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],
-["3 John",1],["Jude",1],["Revelation",22]
+["Haggai",2],["Zechariah",14],["Malachi",4]
 ];
 
-const oldBooks = books.slice(0,39);
-const newBooks = books.slice(39);
+const newTestament = [
+["Matthew",28],["Mark",16],["Luke",24],["John",21],
+["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],
+["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],
+["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],
+["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],
+["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],
+["2 John",1],["3 John",1],["Jude",1],["Revelation",22]
+];
 
-function makeChapters(bookList) {
-  const result = [];
-  bookList.forEach(([name,count]) => {
-    for(let chapter=1;chapter<=count;chapter++) {
-      result.push(name + " " + chapter);
+const TOTAL_DAYS = 730;
+
+// Create a list of every chapter in a section.
+function makeChapterList(books) {
+  const chapters = [];
+
+  books.forEach(([book, count]) => {
+    for (let chapter = 1; chapter <= count; chapter++) {
+      chapters.push({book, chapter});
     }
   });
+
+  return chapters;
+}
+
+// Spread every chapter evenly across the 730 days.
+function distributeChapters(chapters) {
+  const result = [];
+
+  for (let day = 0; day < TOTAL_DAYS; day++) {
+    const start = Math.floor(day * chapters.length / TOTAL_DAYS);
+    const end = Math.floor((day + 1) * chapters.length / TOTAL_DAYS);
+    result.push(chapters.slice(start, end));
+  }
+
   return result;
 }
 
-const oldChapters = makeChapters(oldBooks);
-const newChapters = makeChapters(newBooks);
+// Turn chapter objects into readable Bible references.
+function formatChapters(chapters) {
+  if (!chapters.length) return "";
 
-// Distribute all chapters across 730 days.
-function makePlan() {
-  const plan = [];
-  let oldIndex = 0;
-  let newIndex = 0;
+  const groups = [];
+  let current = null;
 
-  for(let day=0;day<730;day++) {
-    const startOld = Math.floor(day*oldChapters.length/730);
-    const endOld = Math.floor((day+1)*oldChapters.length/730);
+  chapters.forEach(item => {
+    if (!current || current.book !== item.book) {
+      current = {book:item.book, numbers:[]};
+      groups.push(current);
+    }
+    current.numbers.push(item.chapter);
+  });
 
-    const startNew = Math.floor(day*newChapters.length/730);
-    const endNew = Math.floor((day+1)*newChapters.length/730);
+  return groups.map(group => {
+    const numbers = group.numbers;
+    const ranges = [];
+    let start = numbers[0];
+    let previous = numbers[0];
 
-    const readings = [];
+    for (let i = 1; i <= numbers.length; i++) {
+      const value = numbers[i];
 
-    while(oldIndex<endOld) {
-      readings.push(oldChapters[oldIndex++]);
+      if (value === previous + 1) {
+        previous = value;
+        continue;
+      }
+
+      ranges.push(start === previous ? `${start}` : `${start}–${previous}`);
+      start = value;
+      previous = value;
     }
 
-    while(newIndex<endNew) {
-      readings.push(newChapters[newIndex++]);
-    }
-
-    plan.push(readings);
-  }
-
-  return plan;
+    return `${group.book} ${ranges.join(", ")}`;
+  }).join("; ");
 }
 
-const plan = makePlan();
+const oldChapters = makeChapterList(oldTestament);
+const newChapters = makeChapterList(newTestament);
+const oldDays = distributeChapters(oldChapters);
+const newDays = distributeChapters(newChapters);
 
-// Existing saved data keys are preserved.
-let completed = JSON.parse(localStorage.getItem("bloomDone") || "[]");
-let journal = JSON.parse(localStorage.getItem("bloomJournal") || "{}");
+// Each day includes readings from both Testaments.
+const readingPlan = Array.from({length:TOTAL_DAYS}, (_, index) => ({
+  day:index + 1,
+  old:formatChapters(oldDays[index]),
+  new:formatChapters(newDays[index])
+}));
+
+// SAVED PROGRESS
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem("bloomDone")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCompleted(list) {
+  localStorage.setItem("bloomDone", JSON.stringify(list));
+}
+
+let completed = getCompleted();
 let currentDay = 1;
 
-function saveProgress() {
-  localStorage.setItem("bloomDone",JSON.stringify(completed));
-  updateProgress();
+function firstIncompleteDay() {
+  for (let day = 1; day <= TOTAL_DAYS; day++) {
+    if (!completed.includes(day)) return day;
+  }
+  return TOTAL_DAYS;
 }
 
-function updateProgress() {
-  const count = completed.length;
-  const percent = Math.round(count/730*100);
+function getReading(day) {
+  const item = readingPlan[day - 1];
+  if (!item) return "Reading not found.";
 
-  document.getElementById("homeProgress").textContent=count+" / 730";
-  document.getElementById("homePercent").textContent=percent+"% completed";
-  document.getElementById("homeBar").style.width=percent+"%";
-
-  document.getElementById("planProgress").textContent=count+" / 730";
-  document.getElementById("planPercent").textContent=percent+"% completed";
-  document.getElementById("planBar").style.width=percent+"%";
+  return `Old Testament: ${item.old}<br>New Testament: ${item.new}`;
 }
 
-function showPage(page,button) {
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+// PAGE NAVIGATION
+function showPage(page, button) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
   document.getElementById(page).classList.add("active");
 
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(navButton => {
+    navButton.classList.remove("active");
+  });
 
-  if(button) button.classList.add("active");
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const matchingButton = [...document.querySelectorAll("nav button")]
+      .find(item => item.textContent.toLowerCase().includes(page === "colours" ? "colour" : page));
+    if (matchingButton) matchingButton.classList.add("active");
+  }
 
-  if(page==="home") updateHome();
-  if(page==="today") updateToday();
-  if(page==="plan") renderPlan();
-  if(page==="journal") loadJournal();
-
-  window.scrollTo(0,0);
+  if (page === "journal") loadJournal();
+  if (page === "today") updateToday();
+  if (page === "plan") renderPlan();
+  updateHome();
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function goTo(page) {
-  const buttons = [...document.querySelectorAll("nav button")];
-  const pages = ["home","today","plan","journal","colours"];
-  showPage(page,buttons[pages.indexOf(page)]);
-}
-
-function readingText(day) {
-  return plan[day-1].join(" · ");
-}
-
+// HOME PAGE
 function updateHome() {
-  const nextDay = completed.includes(730)
-    ? 730
-    : Math.min(730,completed.length+1);
+  completed = getCompleted();
 
-  currentDay=nextDay;
-  document.getElementById("homeDay").textContent="Day "+nextDay;
-  document.getElementById("homeReading").textContent=readingText(nextDay);
-  updateProgress();
+  const count = completed.length;
+  const percent = Math.round(count / TOTAL_DAYS * 100);
+
+  document.getElementById("homeProgress").textContent = count;
+  document.getElementById("homeBar").style.width = percent + "%";
+  document.getElementById("homePercent").textContent = percent + "% completed";
+
+  const next = firstIncompleteDay();
+  document.getElementById("homeReading").innerHTML =
+    `Day ${next}<br>${getReading(next)}`;
 }
 
+// TODAY PAGE
 function updateToday() {
-  document.getElementById("todayNumber").textContent="DAY "+currentDay;
-  document.getElementById("todayReading").textContent=readingText(currentDay);
-  document.getElementById("todayCheck").checked=completed.includes(currentDay);
+  completed = getCompleted();
+
+  document.getElementById("todayTitle").textContent = `Day ${currentDay}`;
+  document.getElementById("todayReading").innerHTML = getReading(currentDay);
+  document.getElementById("todayCheck").checked = completed.includes(currentDay);
 }
 
 function changeDay(amount) {
-  currentDay=Math.max(1,Math.min(730,currentDay+amount));
+  currentDay = Math.min(TOTAL_DAYS, Math.max(1, currentDay + amount));
   updateToday();
 }
 
 function toggleToday() {
-  const check=document.getElementById("todayCheck").checked;
+  completed = getCompleted();
 
-  if(check && !completed.includes(currentDay)) {
-    completed.push(currentDay);
-  } else if(!check) {
-    completed=completed.filter(d=>d!==currentDay);
-  }
-
-  saveProgress();
-}
-
-function renderPlan() {
-  const list=document.getElementById("dayList");
-  list.innerHTML="";
-
-  for(let day=1;day<=730;day++) {
-    const item=document.createElement("div");
-    item.className="day-item"+(completed.includes(day)?" done":"");
-
-    const checkbox=document.createElement("input");
-    checkbox.type="checkbox";
-    checkbox.checked=completed.includes(day);
-
-    checkbox.onchange=()=>{
-      if(checkbox.checked) {
-        if(!completed.includes(day)) completed.push(day);
-      } else {
-        completed=completed.filter(d=>d!==day);
-      }
-      saveProgress();
-      item.classList.toggle("done",checkbox.checked);
-    };
-
-    const label=document.createElement("label");
-    label.textContent="Day "+day+" — "+readingText(day);
-    label.onclick=()=>{
-      currentDay=day;
-      goTo("today");
-    };
-
-    item.appendChild(checkbox);
-    item.appendChild(label);
-    list.appendChild(item);
-  }
-}
-
-function searchDay() {
-  const value=Number(document.getElementById("daySearch").value);
-
-  if(value>=1 && value<=730) {
-    currentDay=value;
-    goTo("today");
+  if (document.getElementById("todayCheck").checked) {
+    if (!completed.includes(currentDay)) completed.push(currentDay);
   } else {
+    completed = completed.filter(day => day !== currentDay);
+  }
+
+  saveCompleted(completed);
+  updateToday();
+  updateHome();
+  renderPlan();
+}
+
+function openJournalForDay() {
+  document.getElementById("journalDay").value = currentDay;
+  showPage("journal");
+}
+
+// READING PLAN
+function renderPlan() {
+  completed = getCompleted();
+
+  const list = document.getElementById("readingList");
+  list.innerHTML = "";
+
+  const count = completed.length;
+  const percent = Math.round(count / TOTAL_DAYS * 100);
+
+  document.getElementById("planProgress").textContent =
+    `${count} of ${TOTAL_DAYS} days completed`;
+
+  document.getElementById("planBar").style.width = percent + "%";
+
+  readingPlan.forEach(item => {
+    const isDone = completed.includes(item.day);
+
+    const card = document.createElement("div");
+    card.className = "day-card";
+
+    const label = document.createElement("label");
+    label.className = "reading-item" + (isDone ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = isDone;
+
+    checkbox.addEventListener("change", () => {
+      completed = getCompleted();
+
+      if (checkbox.checked) {
+        if (!completed.includes(item.day)) completed.push(item.day);
+      } else {
+        completed = completed.filter(day => day !== item.day);
+      }
+
+      saveCompleted(completed);
+      renderPlan();
+      updateHome();
+      updateToday();
+    });
+
+    const text = document.createElement("span");
+    text.innerHTML =
+      `<strong>Day ${item.day}</strong><br>` +
+      `<span class="small">Old Testament: ${item.old}</span><br>` +
+      `<span class="small">New Testament: ${item.new}</span>`;
+
+    label.appendChild(checkbox);
+    label.appendChild(text);
+    card.appendChild(label);
+    list.appendChild(card);
+  });
+}
+
+function goToDay() {
+  const value = Number(document.getElementById("daySearch").value);
+
+  if (!Number.isInteger(value) || value < 1 || value > TOTAL_DAYS) {
     alert("Please enter a day between 1 and 730.");
+    return;
+  }
+
+  currentDay = value;
+  updateToday();
+  showPage("today");
+}
+
+// JOURNAL
+function getJournal() {
+  try {
+    return JSON.parse(localStorage.getItem("bloomJournal")) || {};
+  } catch {
+    return {};
   }
 }
 
 function saveJournal() {
-  const day=document.getElementById("journalDay").value;
+  const day = document.getElementById("journalDay").value;
+  const journal = getJournal();
 
-  if(!day || day<1 || day>730) {
-    alert("Please choose a day between 1 and 730.");
-    return;
-  }
-
-  journal[day]={
+  journal[day] = {
     reflection:document.getElementById("reflection").value,
     learning:document.getElementById("learning").value,
     prayer:document.getElementById("prayer").value
   };
 
-  localStorage.setItem("bloomJournal",JSON.stringify(journal));
-  document.getElementById("saveMessage").textContent="Your entry has been saved ♡";
+  localStorage.setItem("bloomJournal", JSON.stringify(journal));
+
+  document.getElementById("saveMessage").textContent =
+    "Your journal entry has been saved. ✿";
 }
 
 function loadJournal() {
-  const day=document.getElementById("journalDay").value;
-  const entry=journal[day] || {};
+  const day = document.getElementById("journalDay").value;
+  const journal = getJournal();
+  const entry = journal[day] || {};
 
-  document.getElementById("reflection").value=entry.reflection || "";
-  document.getElementById("learning").value=entry.learning || "";
-  document.getElementById("prayer").value=entry.prayer || "";
-  document.getElementById("saveMessage").textContent="";
+  document.getElementById("reflection").value = entry.reflection || "";
+  document.getElementById("learning").value = entry.learning || "";
+  document.getElementById("prayer").value = entry.prayer || "";
+  document.getElementById("saveMessage").textContent = "";
 }
 
-// Start app
-updateHome();
-updateToday();
-updateProgress();
+// FILL JOURNAL DAY SELECTOR
+function setupJournalDays() {
+  const select = document.getElementById("journalDay");
+
+  for (let day = 1; day <= TOTAL_DAYS; day++) {
+    const option = document.createElement("option");
+    option.value = day;
+    option.textContent = `Day ${day}`;
+    select.appendChild(option);
+  }
+
+  select.value = currentDay;
+}
+
+// INITIAL SETUP
+function initialiseBloom() {
+  currentDay = firstIncompleteDay();
+
+  setupJournalDays();
+  updateHome();
+  updateToday();
+  renderPlan();
+}
+
+initialiseBloom();
 </script>
 
 </body>
