@@ -1,1 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eff0">
+<title>Bloom Bible Study</title>
+<style>
+:root {
+  --pink:#e9cbd2; --deep:#805d69; --cream:#fffaf5;
+  --green:#81947c; --text:#51464a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:#f8eff0; color:var(--text);
+  font-family:Georgia,serif;
+}
+header {
+  text-align:center; padding:30px 15px 20px;
+  background:linear-gradient(#f8eff0,#fffaf5);
+}
+header h1 {color:var(--deep);font-size:38px;margin:8px}
+header p {font-style:italic;color:#927d82}
+.flower {font-size:25px;color:#b78b99}
+nav {
+  display:flex;justify-content:center;gap:7px;
+  flex-wrap:wrap;padding:12px;background:var(--cream);
+  position:sticky;top:0;z-index:2;
+}
+button {
+  border:0;border-radius:20px;padding:11px 15px;
+  background:#ead7dc;color:#674e57;font-size:14px;
+  cursor:pointer;
+}
+button.active,button.primary {background:var(--green);color:white}
+main {max-width:650px;margin:auto;padding:18px}
+.card {
+  background:var(--cream);border-radius:20px;padding:20px;
+  margin-bottom:15px;box-shadow:0 3px 12px #735b5b12;
+}
+h2 {color:var(--deep);margin-top:0}
+h3 {color:var(--deep)}
+.small {font-size:13px;color:#927d82}
+.progress {height:10px;background:#eadfe0;border-radius:20px;overflow:hidden}
+.bar {height:100%;width:0;background:var(--green)}
+input,textarea {
+  width:100%;padding:12px;border:1px solid #e4cfd4;
+  border-radius:12px;background:white;font:15px Georgia;
+  margin:7px 0 13px;color:var(--text);
+}
+textarea {min-height:100px;resize:vertical}
+.reading {font-size:25px;color:var(--deep);font-weight:bold}
+.dayrow {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px;border-bottom:1px solid #eee2e2;
+}
+.dayrow button {white-space:nowrap}
+.hidden {display:none}
+footer {text-align:center;padding:25px;color:#927d82;font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div class="flower">✿ ❀ ✿</div>
+  <h1>Bloom</h1>
+  <p>Grow in faith, one day at a time.</p>
+  <div class="flower">🌷</div>
+</header>
 
+<nav>
+  <button class="active" onclick="show('today',this)">Today</button>
+  <button onclick="show('plan',this)">Reading plan</button>
+  <button onclick="show('journal',this)">My journal</button>
+</nav>
+
+<main>
+<section id="today">
+  <div class="card">
+    <p class="small">YOUR TWO-YEAR BIBLE JOURNEY</p>
+    <h2 id="dayTitle">Day 1 of 730</h2>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p id="progressText" class="small">0 of 730 days completed</p>
+  </div>
+  <div class="card">
+    <p class="small">TODAY'S BIBLE READING</p>
+    <div class="reading" id="reading"></div>
+    <p class="small">Read these chapters in your Amplified Bible.</p>
+    <label><input type="checkbox" id="done" style="width:auto"> I've completed today's reading</label>
+  </div>
+  <div class="card">
+    <h2>🌸 Today's reflection</h2>
+    <label>What stood out to me?</label>
+    <textarea id="reflection" placeholder="Write your thoughts..."></textarea>
+    <label>What did I learn about God?</label>
+    <textarea id="learning" placeholder="What did you discover?"></textarea>
+    <label>My prayer</label>
+    <textarea id="prayer" placeholder="Dear God..."></textarea>
+    <button class="primary" onclick="saveJournal()">Save journal</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:10px">
+    <button onclick="changeDay(-1)">← Previous</button>
+    <button class="primary" onclick="changeDay(1)">Next day →</button>
+  </div>
+</section>
+
+<section id="plan" class="hidden">
+  <div class="card">
+    <h2>🌼 Your reading plan</h2>
+    <p class="small">Every chapter of all 66 books, exactly once.</p>
+    <label>Jump to a day</label>
+    <input type="number" id="jump" min="1" max="730" value="1">
+    <button class="primary" onclick="jumpDay()">Go to day</button>
+  </div>
+  <div class="card" id="dayList"></div>
+</section>
+
+<section id="journal" class="hidden">
+  <div class="card">
+    <h2>🌷 My journal</h2>
+    <p>Your saved entries are organised by reading day.</p>
+    <div id="journalList"></div>
+  </div>
+</section>
+</main>
+<footer>“Grow in the grace and knowledge of our Lord.”<br>2 Peter 3:18 ✿</footer>
+
+<script>
+const OT = [
+["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],
+["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],
+["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],
+["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],
+["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],
+["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],
+["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],
+["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],
+["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],
+["Haggai",2],["Zechariah",14],["Malachi",4]
+];
+const NT = [
+["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],
+["Romans",16],["1 Corinthians",16],["2 Corinthians",13],
+["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],
+["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],
+["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],
+["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],
+["2 John",1],["3 John",1],["Jude",1],["Revelation",22]
+];
+
+function expand(books) {
+ return books.flatMap(([name,count]) =>
+  Array.from({length:count},(_,i)=>({name,chapter:i+1}))
+ );
+}
+function makePlan() {
+ const ot=expand(OT), nt=expand(NT);
+ let oi=0,ni=0,plan=[];
+ for(let d=0;d<730;d++) {
+  let readings=[];
+  let otCount=Math.floor((d+1)*929/730)-Math.floor(d*929/730);
+  let ntCount=Math.floor((d+1)*260/730)-Math.floor(d*260/730);
+  for(let j=0;j<otCount;j++) {
+   let c=ot[oi++];
+   let last=readings[readings.length-1];
+   if(last && last.name===c.name && last.end===c.chapter-1) last.end=c.chapter;
+   else readings.push({name:c.name,start:c.chapter,end:c.chapter});
+  }
+  for(let j=0;j<ntCount;j++) {
+   let c=nt[ni++];
+   readings.push({name:c.name,start:c.chapter,end:c.chapter});
+  }
+  plan.push(readings);
+ }
+ return plan;
+}
+const plan=makePlan();
+let day=1;
+let completed=JSON.parse(localStorage.getItem("bloomDone")||"[]");
+let journals=JSON.parse(localStorage.getItem("bloomJournal")||"{}");
+
+function readingText(d) {
+ return plan[d-1].map(x=>x.name+" "+x.start+
+  (x.end>x.start?"–"+x.end:"")).join(" + ");
+}
+function update() {
+ document.getElementById("dayTitle").textContent="Day "+day+" of 730";
+ document.getElementById("reading").textContent=readingText(day);
+ document.getElementById("done").checked=completed.includes(day);
+ let p=Math.round(completed.length/730*100);
+ document.getElementById("bar").style.width=p+"%";
+ document.getElementById("progressText").textContent=
+  completed.length+" of 730 days completed · "+p+"%";
+ document.getElementById("jump").value=day;
+ loadJournal();
+}
+function changeDay(n) {
+ day=Math.max(1,Math.min(730,day+n));update();
+}
+function jumpDay() {
+ day=Math.max(1,Math.min(730,Number(document.getElementById("jump").value)||1));
+ show("today",document.querySelector("nav button"));update();
+}
+document.getElementById("done").addEventListener("change",e=>{
+ completed=e.target.checked?
+  [...new Set([...completed,day])]:completed.filter(x=>x!==day);
+ localStorage.setItem("bloomDone",JSON.stringify(completed));
+ update();
+});
+function saveJournal() {
+ journals[day]={
+  reflection:document.getElementById("reflection").value,
+  learning:document.getElementById("learning").value,
+  prayer:document.getElementById("prayer").value
+ };
+ localStorage.setItem("bloomJournal",JSON.stringify(journals));
+ alert("Your journal has been saved 🌷");
+}
+function loadJournal() {
+ let j=journals[day]||{};
+ document.getElementById("reflection").value=j.reflection||"";
+ document.getElementById("learning").value=j.learning||"";
+ document.getElementById("prayer").value=j.prayer||"";
+}
+function show(section,button) {
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(section).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(section==="plan")renderPlan();
+ if(section==="journal")renderJournal();
+}
+function renderPlan() {
+ let start=Math.max(1,day-3),end=Math.min(730,day+5);
+ let html="";
+ for(let d=start;d<=end;d++) {
+  html+=`<div class="dayrow"><div><b>Day ${d}</b><br><span class="small">${readingText(d)}</span></div><button onclick="day=${d};show('today',null);update()">Open</button></div>`;
+ }
+ document.getElementById("dayList").innerHTML=html+
+ `<p class="small">Showing days ${start}–${end}. Use Jump to a day to find another reading.</p>`;
+}
+function renderJournal() {
+ let keys=Object.keys(journals).sort((a,b)=>Number(b)-Number(a));
+ document.getElementById("journalList").innerHTML=keys.length?
+ keys.map(k=>`<div class="dayrow"><div><b>Day ${k}</b><br><span class="small">${readingText(Number(k))}</span></div><button onclick="day=${k};show('today',null);update()">Open</button></div>`).join("")
+ :"<p class='small'>Your journal is waiting for its first entry. ✿</p>";
+}
+update();
+</script>
+</body>
+</html>
